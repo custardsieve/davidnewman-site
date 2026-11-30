@@ -337,6 +337,8 @@ ul { padding-left: 1.2em; }
 
 /* 5. Components ----------------------------------------------------------- */
 /* header */
+:root { --header-h: 4.5rem; }                       /* header row height, used by sticky elements */
+@media (max-width: 47.99rem) { :root { --header-h: 3.75rem; } }
 .site-header {
   position: sticky; top: 0; z-index: 50;
   background: color-mix(in srgb, var(--color-bg) 88%, transparent);
@@ -347,7 +349,7 @@ ul { padding-left: 1.2em; }
 .site-header.is-scrolled { border-bottom-color: none; }
 .site-header__inner {
   display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-  align-items: center; column-gap: var(--grid-gutter); min-height: 4.5rem;
+  align-items: center; column-gap: var(--grid-gutter); min-height: var(--header-h);
 }
 /* Figma "<nav> Main Nav": brand on col 3, Work / About / Contact on cols 8 / 9 / 10, toggle on col 12.
    All text uses the Overline type token. */
@@ -419,7 +421,7 @@ ul { padding-left: 1.2em; }
 /* Phone — Figma mobile "<nav> Main Nav" (393 frame): one 60px row on the 12-col grid with
    16px margins and 8px gutters. Brand cols 1–4, Work col 5, About col 7, Contact col 9, toggle col 12. */
 @media (max-width: 47.99rem) {
-  .site-header__inner { column-gap: 0.5rem; min-height: 3.75rem; }
+  .site-header__inner { column-gap: 0.5rem; }
   .brand { grid-column: 1 / span 4; white-space: normal; }
   .brand__line { max-height: calc((1 - var(--a)) * 2lh); } /* intro may wrap to two lines */
   .brand__of { display: none; }                          /* no room for "of" in 4 columns */
@@ -583,6 +585,9 @@ h2.title { grid-column: span var(--grid-column-full); }
 }
 
 /* Section switch — Figma "Space-switch" using Link Secondary (Un-active / Active + dot) */
+/* Each section's switch is sticky inside its own section: it stays pinned while you read that
+   section, then the next section's switch takes over, so the dot always marks the section in view. */
+.cs-switch { position: sticky; top: calc(var(--header-h) + var(--space-5)); z-index: 5; }
 .cs-switch ol { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
 .cs-switch a {
   display: inline-flex; align-items: center; gap: 0.45em; white-space: nowrap; text-decoration: none; text-transform: uppercase;
@@ -592,7 +597,14 @@ h2.title { grid-column: span var(--grid-column-full); }
 .cs-switch a:hover, .cs-switch a[aria-current] { color: var(--color-on-background); }
 .cs-switch a[aria-current]::after { content: ""; flex: none; width: 0.6em; height: 0.6em; border-radius: 50%; background: currentColor; }
 @media (max-width: 47.99rem) {
-  .cs-switch { padding-block: var(--space-3); margin-bottom: var(--space-3); }
+  /* Phone: a full-bleed bar pinned under the header, same frosted background as the header */
+  .cs-switch {
+    top: calc(var(--header-h) - 1px); align-self: start;
+    margin: 0 calc(var(--gutter) * -1) var(--space-3); padding: var(--space-3) var(--gutter);
+    background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--color-line);
+  }
   .cs-switch ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
 }
 .cs-section__body .prose { max-width: none; }
