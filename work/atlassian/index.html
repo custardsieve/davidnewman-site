@@ -66,16 +66,17 @@
       </header>
       <div class="cs-cover parallax"><img src="../../assets/img/atlassian/cover.jpg" alt="Atlassian — Jira core invites"
           fetchpriority="high"></div>
-      <div class="container section">
-        <div class="grid grid--aside">
+      <div class="container section cs-body">
+        <!-- One sticky section nav; main.js moves aria-current to the section in view -->
+        <nav class="cs-switch" aria-label="Sections">
+          <ol>
+            <li><a href="#problem" aria-current="location">Problem</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#outcomes">Outcomes</a></li>
+          </ol>
+        </nav>
+        <div class="cs-sections">
           <section class="cs-section cs-section--full" id="problem" aria-labelledby="problem-h">
-            <nav class="cs-switch" aria-label="Sections">
-              <ol>
-                <li><a href="#problem" aria-current="location">Problem</a></li>
-                <li><a href="#solution">Solution</a></li>
-                <li><a href="#outcomes">Outcomes</a></li>
-              </ol>
-            </nav>
             <div class="cs-section__body">
               <h2 id="problem-h" class="title">The challenge</h2>
               <div class="prose">
@@ -103,13 +104,6 @@
           </section>
 
           <section class="cs-section cs-section--full" id="solution" aria-labelledby="solution-h">
-            <nav class="cs-switch" aria-label="Sections">
-              <ol>
-                <li><a href="#problem">Problem</a></li>
-                <li><a href="#solution" aria-current="location">Solution</a></li>
-                <li><a href="#outcomes">Outcomes</a></li>
-              </ol>
-            </nav>
             <div class="cs-section__body">
               <h2 id="solution-h" class="title">The solution</h2>
               <div class="prose">
@@ -146,13 +140,6 @@
           </section>
 
           <section class="cs-section cs-section--full" id="outcomes" aria-labelledby="outcomes-h">
-            <nav class="cs-switch" aria-label="Sections">
-              <ol>
-                <li><a href="#problem">Problem</a></li>
-                <li><a href="#solution">Solution</a></li>
-                <li><a href="#outcomes" aria-current="location">Outcomes</a></li>
-              </ol>
-            </nav>
             <div class="cs-section__body">
               <h2 id="outcomes-h" class="title">The outcome</h2>
               <div class="prose">

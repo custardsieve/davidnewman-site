@@ -564,29 +564,25 @@ h2.title { grid-column: span var(--grid-column-full); }
 
 .cs-section { grid-column:  3 / span 10; display: grid; grid-template-columns: subgrid; min-width: 0; scroll-margin-top: 6rem; }
 
-/* Figma "<Section> Case Study Spaces": section switch on cols 1–2, text on cols 3–6,
-   Process / Metrics from col 8, carousel from col 3. Tablet: aside drops under the text.
-   Phone: switch becomes a 3-up row above the text. */
+/* Figma "<Section> Case Study Spaces": one section nav on cols 1–2 (sticky), and the sections on
+   cols 3–12 (.cs-sections is a 10-col subgrid): text on cols 3–6, Process / Metrics from col 8,
+   carousel from col 3. Tablet: aside drops under the text. Phone: the nav is a bar above the text. */
+.cs-sections { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .cs-section--full { grid-column: 1 / -1; }
 .cs-section__body, .cs-section__aside { grid-column: 1 / -1; min-width: 0; }
 .cs-section__aside { margin-top: var(--space-5); }
 @media (min-width: 48rem) {
-  .cs-section--full > .cs-switch { grid-column: 1 / span 2; grid-row: 1 / span 2; align-self: start; }
-  .cs-section--full > .cs-section__body,
-  .cs-section--full > .cs-section__aside,
-  .cs-section--full > .gallery-scroll,
-  .cs-section--full > .gallery { grid-column: 3 / -1; }
+  .cs-body > .cs-switch { grid-column: 1 / span 2; grid-row: 1; align-self: start; }
+  .cs-sections { grid-column: 3 / -1; grid-row: 1; grid-template-columns: subgrid; }
 }
 @media (min-width: 64rem) {
-  .cs-section--full > .cs-switch { grid-row: 1; align-self: baseline; }
-  .cs-section--full > .cs-section__body { grid-column: 3 / span 4; align-self: baseline; }
-  .cs-section--full > .cs-section__aside { grid-column: 8 / span 4; grid-row: 1; margin-top: 0; align-self: baseline; }
-  .cs-section--full > .cs-section__aside--narrow { grid-column: 8 / span 3; }
+  .cs-section--full > .cs-section__body { grid-column: 1 / span 4; align-self: baseline; }
+  .cs-section--full > .cs-section__aside { grid-column: 6 / span 4; grid-row: 1; margin-top: 0; align-self: baseline; }
+  .cs-section--full > .cs-section__aside--narrow { grid-column: 6 / span 3; }
 }
 
 /* Section switch — Figma "Space-switch" using Link Secondary (Un-active / Active + dot) */
-/* Each section's switch is sticky inside its own section: it stays pinned while you read that
-   section, then the next section's switch takes over, so the dot always marks the section in view. */
+/* One section nav, sticky for the whole case study; main.js sets aria-current on the section in view */
 .cs-switch { position: sticky; top: calc(var(--header-h) + var(--space-5)); z-index: 5; }
 .cs-switch ol { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
 .cs-switch a {
@@ -599,7 +595,7 @@ h2.title { grid-column: span var(--grid-column-full); }
 @media (max-width: 47.99rem) {
   /* Phone: a full-bleed bar pinned under the header, same frosted background as the header */
   .cs-switch {
-    top: calc(var(--header-h) - 1px); align-self: start;
+    grid-column: 1 / -1; top: calc(var(--header-h) - 1px); align-self: start;
     margin: 0 calc(var(--gutter) * -1) var(--space-3); padding: var(--space-3) var(--gutter);
     background: color-mix(in srgb, var(--color-bg) 88%, transparent);
     backdrop-filter: saturate(1.4) blur(10px);
