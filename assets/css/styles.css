@@ -349,22 +349,35 @@ ul { padding-left: 1.2em; }
   display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
   align-items: center; column-gap: var(--grid-gutter); min-height: 4.5rem;
 }
+/* Figma "<nav> Main Nav": brand on col 3, Work / About / Contact on cols 8 / 9 / 10, toggle on col 12.
+   All text uses the Overline type token. */
 .site-header__actions {
-  grid-column: 11 / -1; display: flex; align-items: center; justify-self: end; gap: var(--space-3);
+  grid-column: 12 / -1; display: flex; align-items: center; justify-self: end; gap: var(--space-3);
 }
 .brand {
-  grid-column: 3 / span 3; justify-self: start; align-self: center;
-  font-weight: var(--subtitle-weight); color: var(--color-fg); text-decoration: none; text-transform: uppercase; letter-spacing: var(--subtitle-letter-spacing); font-size: var(--subtitle-size);
+  grid-column: 3 / span 5; justify-self: start; align-self: center;
+  font-size: var(--type-overline-size); font-weight: var(--type-overline-weight);
+  letter-spacing: var(--type-overline-tracking); line-height: var(--subtitle-line-height);
+  color: var(--color-type-subtle); text-decoration: none; text-transform: uppercase; white-space: nowrap;
 }
-.nav {
-  grid-column: var(--grid-middle) / span 3; display: flex; justify-self: start; align-items: center;
-}
-.nav ul { display: flex; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+.brand:hover { color: var(--color-on-background); }
+.nav { grid-column: var(--grid-middle) / span 3; display: grid; grid-template-columns: subgrid; align-items: center; }
+.nav ul { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; list-style: none; margin: 0; padding: 0; }
+.nav li { min-width: 0; }
+
+/* Figma "Link" — Secondary variant: Enabled = on-background, Active = trailing dot, Hover = dotted underline */
 .nav a {
-  text-decoration: none; font-weight: var(--subtitle-weight); color: var(--color-fg); text-transform: uppercase; letter-spacing: var(--subtitle-letter-spacing); font-size: var(--subtitle-size); line-height: var(--subtitle-line-height); transition: color 200ms ease;
+  display: inline-flex; align-items: center; gap: 0.45em; white-space: nowrap;
+  font-size: var(--type-overline-size); font-weight: var(--type-overline-weight);
+  letter-spacing: var(--type-overline-tracking); line-height: var(--type-overline-lh);
+  color: var(--color-on-background); text-decoration: none; text-transform: uppercase;
+  text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: transparent;
+  text-underline-offset: 0.35em; transition: text-decoration-color 200ms ease;
 }
-.nav a[aria-current="page"] { color: var(--color-accent); }
-.brand { white-space: nowrap; line-height: var(--subtitle-line-height); }
+.nav a:hover { color: var(--color-on-background); text-decoration-color: currentColor; }
+.nav a[aria-current="page"]::after {
+  content: ""; flex: none; width: 0.6em; height: 0.6em; border-radius: 50%; background: currentColor;
+}
 
 /* Scroll-linked brand: "Product Design strategy / of David Newman" → "DAVID NEWMAN" (bold).
    --brand-p goes 0 → 1 over the first part of the scroll (set in main.js). */
@@ -396,13 +409,19 @@ ul { padding-left: 1.2em; }
 }
 .theme-toggle:hover { background: var(--color-surface); }
 .theme-toggle:active { transform: translateY(1px); }
-.theme-toggle__icon { display: block; width: 20px; height: 20px; background: transparent; }
+.theme-toggle__icon, .theme-toggle svg { display: block; width: 20px; height: 20px; background: transparent; }
+/* Tablet: columns are too narrow for one link per column, so the links flow from col 7 */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .brand { grid-column: 3 / span 4; }
+  .nav { grid-column: 7 / span 5; display: flex; }
+  .nav ul { display: flex; gap: var(--space-5); }
+}
 /* Tablet & phone: brand | nav | toggle on one row, sized to content */
 @media (max-width: 47.99rem) {
   .site-header__inner { grid-template-columns: minmax(0, 1fr) auto auto; }
   .brand { grid-column: 1; }
-  .nav { grid-column: 2; }
-  .nav ul { gap: var(--space-4); }
+  .nav { grid-column: 2; display: flex; }
+  .nav ul { display: flex; gap: var(--space-4); }
   .nav a { display: inline-block; padding-block: 0.5rem; } /* bigger tap target */
   .site-header__actions { grid-column: 3; }
   .theme-toggle { width: 2.75rem; height: 2.75rem; } /* 44px tap target, icon unchanged */
@@ -413,10 +432,9 @@ ul { padding-left: 1.2em; }
     grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: var(--space-2); padding-block: var(--space-2);
   }
-  .brand { grid-column: 1 / -1; grid-row: 1; font-size: 1rem; }
+  .brand { grid-column: 1 / -1; grid-row: 1; }
   .nav { grid-column: 1 / span 2; grid-row: 2; }
-  .nav ul { gap: var(--space-3); }
-  .nav a { font-size: 0.75rem; }
+  .nav ul { gap: var(--space-4); }
   .site-header__actions { grid-column: 3; grid-row: 2; }
 }
 
@@ -631,10 +649,9 @@ h2.title { grid-column: span var(--grid-column-full); }
 .portrait-frame { grid-column: 9 / span 3; border-radius: 100%; overflow: hidden; max-width: 28rem; max-height: 28rem; aspect-ratio: 1 / 1;  }
 .portrait { border-radius: var(--radius); width: 100%; max-width: 28rem; aspect-ratio: 4 / 5; object-fit: cover; }
 
-/* Home — tablet (768–1023px): give the context copy room, stop the nav running into the toggle */
+/* Home — tablet (768–1023px): give the context copy room */
 @media (min-width: 48rem) and (max-width: 63.99rem) {
   .grid--inset .prose { grid-column: 1 / -1; }
-  .nav ul { gap: var(--space-4); }
 }
 
 /* Home — phone (<768px): everything full width */

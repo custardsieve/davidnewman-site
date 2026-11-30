@@ -18,7 +18,7 @@
     toggle.setAttribute("aria-pressed", "false");
     const svgNamespace = "http://www.w3.org/2000/svg";
     const themeIcon = document.createElementNS(svgNamespace, "svg");
-    themeIcon.className = "theme-toggle__icon";
+    themeIcon.setAttribute("class", "theme-toggle__icon");
     themeIcon.setAttribute("viewBox", "0 -960 960 960");
     themeIcon.setAttribute("aria-hidden", "true");
     toggle.appendChild(themeIcon);
