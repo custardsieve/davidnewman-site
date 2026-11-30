@@ -444,11 +444,13 @@ ul { padding-left: 1.2em; }
 .site-footer a { text-decoration: none; }
 
 /* text */
-.eyebrow { font-size: var(--type-overline-size); line-height: var(--type-overline-lh); font-weight: var(--type-overline-weight); text-transform: uppercase; letter-spacing: var(--type-overline-tracking); color: var(--color-fg); margin-bottom: var(--space-3); padding-left:1px }
+.eyebrow { font-size: var(--type-overline-size); line-height: var(--type-overline-lh); font-weight: var(--type-overline-weight); text-transform: uppercase; letter-spacing: var(--type-overline-tracking); color: var(--color-fg); margin-bottom: var(--space-2); padding-left:1px }
 .section--inverse .eyebrow { color: #a3a3a3; }
-.display { font-size: var(--type-display-size); line-height: var(--type-display-lh); font-weight: var(--type-display-weight); letter-spacing: var(--type-display-tracking); color: var(--color-fg); padding-bottom: 104px; }
+.display { font-size: var(--type-display-size); line-height: var(--type-display-lh); font-weight: var(--type-display-weight); letter-spacing: var(--type-display-tracking); color: var(--color-fg); }
 .lead { font-size: var(--type-large-body-size); line-height: var(--type-large-body-lh); font-weight: var(--type-large-body-weight); letter-spacing: var(--type-large-body-tracking); max-width: 52rem; color: var(--color-body); }
-.title { font-size: var(--fs-lg); font-weight: 700; line-height: var(--lh-snug); margin-bottom: var(--space-3); }
+/* Figma: case-study headings are Large Body set Bold; .title--lg is the Title token set Bold */
+.title { font-size: var(--type-large-body-size); line-height: var(--type-large-body-lh); letter-spacing: var(--type-large-body-tracking); font-weight: 700; color: var(--color-type-title); margin-bottom: var(--space-3); }
+.title--lg { font-size: var(--type-title-size); line-height: var(--type-title-lh); letter-spacing: var(--type-title-tracking); color: var(--color-on-background); }
 h2.title { grid-column: span var(--grid-column-full); }
 .subtle { color: var(--color-muted); } 
 .prose { max-width: var(--measure); font-size: var(--fs-md); grid-column: span var(--grid-column-half); }
@@ -493,26 +495,75 @@ h2.title { grid-column: span var(--grid-column-full); }
 .skills { list-style: none; padding: 0; margin: 0; font-size: var(--fs-lg); line-height: var(--lh-body); }
 
 /* case study */
-.cs { min-height: var(--vh-hero); align-items: center;} /* min-height: grows instead of overflowing */
-.cs-hero { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); grid-column: 1 / span 12; gap: var(--space-4); align-items: start;}
-.cs-hero p {grid-column: 1 / span 2;}
-.cs-hero__title { grid-column: 3 / span 4; letter-spacing: -0.01em; margin-bottom: var(--space-4); margin-top: -8px; }
-.cs-meta { display: grid; grid-template-columns: repeat(4, 1fr); grid-column: var(--grid-middle) / span 3; gap: var(--space-4); margin-top: 0; padding-top: 0; line-height: var(--lh-body); }
-@media (min-width: 48rem) { .cs-meta { grid-template-columns: repeat(3, 1fr); } }
-.cs-meta dt { font-size: var(--fs-xs); color: var(--color-fg); text-transform: uppercase; letter-spacing: var(--ls-eyebrow); margin-bottom: var(--space-3); }
-.cs-meta dd { margin: 0; color: var(--color-body); line-height: var(--lh-open); margin-bottom: var(--space-4); }
-.cs-cover img { width: 100%; border-radius: var(--radius); }
+/* Figma "<section> Case Study Hero": 128px above and below; breadcrumb col 1, title col 3–6,
+   Role col 8, Services col 9–10, all sitting on the same first baseline */
+.cs { padding-block: var(--space-8); } /* 128 section gap + 128 inner padding = 256 at desktop */
+.cs-hero { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; row-gap: var(--space-5); align-items: baseline; }
+.cs-hero > .eyebrow { grid-column: 1 / span 2; margin: 0; color: var(--color-type-subtle); }
+.cs-hero > .eyebrow a { color: var(--color-primary); text-decoration: none; }
+.cs-hero > .eyebrow a:hover { text-decoration: underline dotted; }
+.cs-hero__title { grid-column: 3 / span 4; }
+.cs-hero__title .title { margin-bottom: var(--space-3); }
+.cs-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--grid-gutter); grid-column: 8 / span 3; margin: 0; }
+@media (min-width: 64rem) {
+  .cs-meta { grid-template-columns: subgrid; }
+  .cs-meta > div:first-child { grid-column: 1; }
+  .cs-meta > div:nth-child(2) { grid-column: 2 / span 2; }
+}
+.cs-meta dt {
+  font-size: var(--type-overline-size); line-height: var(--type-overline-lh); letter-spacing: var(--type-overline-tracking);
+  text-transform: uppercase; color: var(--color-type-subtle); margin-bottom: var(--space-3);
+}
+.cs-meta dd {
+  font-size: var(--type-meta-size); line-height: var(--type-meta-lh); letter-spacing: var(--type-meta-tracking);
+  color: var(--color-type-body); margin: 0 0 var(--space-4);
+}
+.cs-cover img { width: 100%; border-radius: 0; }
+@media (min-width: 48rem) { .cs-cover img { aspect-ratio: 1728 / 800; height: auto; object-fit: cover; } }
+
+/* On-page nav: Figma "Link" Secondary — Un-active = subtle, Active = on-background + dot */
 .cs-toc { grid-column: 1 / span 2; position: sticky; top: 6.4rem; align-self: start; }
 .cs-toc ol { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
-.cs-toc a { text-decoration: none; color: var(--color-muted); }
-.cs-toc a:hover, .cs-toc a.is-active { color: var(--color-accent); border: 1px solid var(--color-accent);padding: 4px 12px 5px;border-radius: 24px;margin-left: -12px; }
+.cs-toc a {
+  display: inline-flex; align-items: center; gap: 0.45em; white-space: nowrap; text-decoration: none; text-transform: uppercase;
+  font-size: var(--type-overline-size); line-height: var(--type-overline-lh); letter-spacing: var(--type-overline-tracking);
+  color: var(--color-type-subtle); transition: color 200ms ease;
+}
+.cs-toc a:hover, .cs-toc a.is-active { color: var(--color-on-background); }
+.cs-toc a.is-active::after { content: ""; flex: none; width: 0.6em; height: 0.6em; border-radius: 50%; background: currentColor; }
+
 .cs-section { grid-column:  3 / span 10; display: grid; grid-template-columns: subgrid; min-width: 0; scroll-margin-top: 6rem; }
+
+/* Figma "<Section> Case Study Spaces": text on cols 3–6, Process / Metrics from col 8.
+   On tablet and phone the aside drops below the text. */
+.cs-section__body, .cs-section__aside { grid-column: 1 / -1; min-width: 0; }
+.cs-section__aside { margin-top: var(--space-5); }
+@media (min-width: 64rem) {
+  .cs-section__body { grid-column: 1 / span 4; align-self: baseline; }
+  .cs-section__aside { grid-column: 6 / span 4; grid-row: 1; margin-top: 0; align-self: baseline; }
+  .cs-section__aside--narrow { grid-column: 6 / span 3; }
+}
+.cs-section__body .prose { max-width: none; }
+.cs-section__body .prose p,
+.process {
+  font-size: var(--type-body-size); line-height: var(--type-body-lh); letter-spacing: var(--type-body-tracking);
+  font-weight: var(--type-body-weight); color: var(--color-type-body); margin: 0 0 var(--space-2);
+}
+.cs-section__body .prose p:last-child { margin-bottom: 0; }
+.cs-section__body strong { font-weight: 700; }
+.cs-section__aside .eyebrow { color: var(--color-type-title); margin-bottom: var(--space-3); }
+@counter-style circled { system: fixed; symbols: "①" "②" "③" "④" "⑤" "⑥" "⑦" "⑧" "⑨"; suffix: " "; }
+.process { list-style: circled inside; padding: 0; margin: 0; color: var(--color-type-subtle); }
+.process li + li { margin-top: 0; }
+/* Carousel starts on the text column and bleeds off the right edge, 128px below the text */
+.cs-section__body ~ .gallery-scroll { grid-column: 1 / -1; margin: var(--space-7) calc(var(--gutter) * -1) 0 0; }
+.cs-section__body ~ .gallery:not(.gallery--scroll) { margin-top: var(--space-7); }
 .cs-section.grid { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--space-4); }
 /* Zero-specificity default: anything in a section without its own placement spans the full width
    (e.g. a gallery when JS is off or reduced motion is on). Any class rule overrides it. */
 :where(.cs-section > *) { grid-column: 1 / -1; }
 .align-right { grid-column: 6 / span 5; margin-bottom: var(--space-6); }
-.cs-section + .cs-section { margin-top: var(--space-8); }
+.cs-section + .cs-section { margin-top: var(--space-7); }
 .figure { margin: var(--space-5) 0; }
 .figure img { width: 100%; border-radius: var(--radius); }
 .figure figcaption { font-size: var(--fs-xs); color: var(--color-muted); margin-top: var(--space-2); }
@@ -555,6 +606,15 @@ h2.title { grid-column: span var(--grid-column-full); }
 .metric__value { display: block; font-size: var(--fs-xl); font-weight: 700; line-height: 1; }
 .metric__label { display: block; margin-top: var(--space-2); color: var(--color-muted); }
 .metric-group h3 { font-size: var(--fs-md); margin-bottom: var(--space-2); }
+.metrics--stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; margin: 0; }
+.metrics--stack .metric { grid-column: auto; padding: 0.75rem 0 var(--space-5); border-top: 1px solid var(--color-border); }
+.metrics--stack .metric__value {
+  font-size: var(--type-display-size); line-height: var(--type-display-lh); letter-spacing: var(--type-display-tracking);
+  font-weight: var(--type-display-weight); color: var(--color-type-body);
+}
+.metrics--stack .metric__label {
+  margin-top: 0.75rem; font-size: var(--type-meta-size); line-height: var(--type-meta-lh); color: var(--color-type-subtle);
+}
 .next-project { display: grid; gap: var(--space-5); }
 @media (min-width: 48rem) { .next-project { grid-template-columns: repeat(2, 1fr); } }
 
@@ -562,6 +622,7 @@ h2.title { grid-column: span var(--grid-column-full); }
 @media (min-width: 48rem) and (max-width: 63.99rem) {
   .cs-hero__title,
   .cs-meta { grid-column: 3 / -1; }
+  .cs-meta { max-width: 32rem; }
   .cs-section .prose,
   .align-right,
   .metrics { grid-column: 1 / -1; }
@@ -570,7 +631,7 @@ h2.title { grid-column: span var(--grid-column-full); }
 
 /* Case study — phone (<768px): collapse every grid placement to a single full-width column */
 @media (max-width: 47.99rem) {
-  .cs { min-height: 0; padding-block: var(--space-6) var(--space-3); }
+  .cs { padding-block: var(--space-6); }
   .cs-section.grid { row-gap: 0; } /* spacing comes from margins, same as non-grid sections */
   .cs-hero,
   .grid--aside,
@@ -593,10 +654,7 @@ h2.title { grid-column: span var(--grid-column-full); }
   .cs-hero { gap: var(--space-4); }
   .cs-hero .eyebrow { margin-bottom: 0; }
   .cs-hero__title { margin: 0; }
-  .cs-meta {
-    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-4);
-    padding-top: var(--space-4); border-top: 1px solid var(--color-line);
-  }
+  .cs-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-2); margin-top: var(--space-3); }
   .cs-meta dt { margin-bottom: var(--space-2); }
   .cs-meta dd { margin-bottom: var(--space-4); }
 
@@ -604,8 +662,10 @@ h2.title { grid-column: span var(--grid-column-full); }
   .cs-section .lead { font-size: var(--fs-md); line-height: 1.3; }
   .align-right { margin-bottom: var(--space-4); }
   .cs-section + .cs-section { margin-top: var(--space-7); }
+  .cs-section__aside { grid-row: auto; }
+  .cs-section__body ~ .gallery-scroll { margin: var(--space-6) calc(var(--gutter) * -1) 0; }
 
-  .metrics {
+  .metrics:not(.metrics--stack) {
     grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
     gap: var(--space-3); margin: var(--space-4) 0 var(--space-5);
   }
@@ -640,9 +700,12 @@ h2.title { grid-column: span var(--grid-column-full); }
 
 /* 6. Pages ---------------------------------------------------------------- */
 /* .home-hero { padding-block: var(--space-6) var(--space-6); display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); height: 85vh; min-height: 28rem; align-items: center; } */
-.home-hero { padding-block: 0; display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); height: calc(97.5vh - 72px); min-height: 28rem; align-items: center; }
+/* Figma "Section Hero": 592px tall, 128px below the nav and above Context; headline on cols 2–6 */
+.home-hero { padding-block: 0; margin-block: var(--space-7); display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); min-height: 37rem; align-items: center; }
 
-.home-hero > h1 { grid-column: 3 / span 8; }
+.home-hero > h1 { grid-column: 2 / span 5; }
+/* Figma "Section Context": Context on cols 3–6, Skills on cols 8–11 */
+@media (min-width: 64rem) { .grid--inset > .grid--aside { grid-column: 6 / span 4; } }
 /* .home-hero p { grid-column: 2 / span 6; } */
 /* .home-hero .display { max-width: 18ch; } */
 .home-hero__cta { margin-top: var(--space-5); }
@@ -651,14 +714,15 @@ h2.title { grid-column: span var(--grid-column-full); }
 
 /* Home — tablet (768–1023px): give the context copy room */
 @media (min-width: 48rem) and (max-width: 63.99rem) {
-  .grid--inset .prose { grid-column: 1 / -1; }
+  .grid--inset .prose,
+  .grid--inset > .grid--aside { grid-column: 1 / -1; }
+  .home-hero > h1 { grid-column: 2 / -1; }
 }
 
 /* Home — phone (<768px): everything full width */
 @media (max-width: 47.99rem) {
-  .home-hero { height: auto; min-height: calc(85svh - 90px); }
+  .home-hero { min-height: calc(85svh - 90px); margin-block: 0 var(--space-6); }
   .home-hero > h1 { grid-column: 1 / -1; }
-  .display { padding-bottom: var(--space-5); }
   .grid--inset { grid-template-columns: minmax(0, 1fr); }
   .grid--inset > * { grid-column: 1 / -1; }
   .card { grid-column: 1 / -1; }
