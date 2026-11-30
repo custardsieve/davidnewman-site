@@ -37,10 +37,16 @@
 
   <main id="main">
     <section class="container home-hero">
-      <h1 class="display"><span class="accent">Hi, I'm Dave.<br>—</span><br>Research-led. AI-focused.<br>People-centred.</h1>
-      <!-- <div class="parallax portrait-frame">
-          <img src="./assets/img/Profile-inverse.jpg" alt="Portrait of David Newman" loading="lazy" decoding="async" class="portrait parallax__media">
-        </div> -->
+      <h1 class="display"><span class="accent">Hi, I'm Dave.<br>—</span><br>Research-led. <span class="nowrap">AI-focused.</span><br>People-centred.</h1>
+      <div class="portrait-blob">
+        <img src="./assets/img/Profile-inverse.jpg" alt="Portrait of David Newman" width="2172" height="2896" decoding="async" fetchpriority="high">
+      </div>
+      <!-- Figma "Shape Set": 380×380 box, path scaled to 0–1 so it fits any size -->
+      <svg class="visually-hidden" aria-hidden="true" focusable="false">
+        <clipPath id="portrait-shape" clipPathUnits="objectBoundingBox">
+          <path transform="scale(0.0026315789)" d="M116.57 72.2393C169.366 19.4438 254.965 19.4437 307.761 72.2393C360.556 125.035 360.556 210.634 307.761 263.43L263.43 307.761C210.634 360.556 125.035 360.556 72.2393 307.761C19.4437 254.965 19.4438 169.366 72.2393 116.57L116.57 72.2393Z"/>
+        </clipPath>
+      </svg>
     </section>
 
     <section class="container">
@@ -63,42 +69,52 @@
 
     <section class="section" aria-labelledby="selected">
       <div class="container">
-        <h2 id="selected" class="title col-2" style="">Selected works</h2>
-        <div class="cards">
-          <a class="card reveal" href="./work/rio-tinto/">
-            <div class="card__media parallax"><img class="parallax__media" src="./assets/img/rio-tinto/cover.jpg" alt="Rio Tinto — A new global frontline experience" loading="lazy" decoding="async"></div>
-            <div class="card__body">
-              <h3 class="card__title">Rio Tinto<span class="badge">NDA</span></h3>
-              <p class="card__meta">A new global frontline experience<br>2023 – now</p>
-            </div>
+        <h2 id="selected" class="title title--lg">Selected work</h2>
+        <div class="work-list">
+          <a class="work-row reveal" href="./work/rio-tinto/">
+            <p class="work-row__year">2026</p>
+            <div class="work-row__field work-row__company"><span class="eyebrow">Company</span><span class="work-row__value">Rio Tinto</span></div>
+            <div class="work-row__field work-row__case"><span class="eyebrow">Case study</span><span class="work-row__text">Maintenance app — a new global frontline experience. Password protected.</span></div>
+            <div class="work-row__field work-row__skills"><span class="eyebrow">Skills</span><span class="work-row__text">UX research &amp; strategy, Design thinking, Design systems, Problem framing</span></div>
+            <span class="work-row__view eyebrow" aria-hidden="true">View</span>
+            <div class="work-row__media parallax"><img class="parallax__media" src="./assets/img/rio-tinto/cover.jpg" alt="Rio Tinto — A new global frontline experience" loading="lazy" decoding="async"></div>
+            <span class="work-row__plus" aria-hidden="true"></span>
           </a>
-          <a class="card reveal" href="./work/atlassian/">
-            <div class="card__media parallax"><img class="parallax__media" src="./assets/img/atlassian/cover.jpg" alt="Atlassian — Jira core invites" loading="lazy" decoding="async"></div>
-            <div class="card__body">
-              <h3 class="card__title">Atlassian</h3>
-              <p class="card__meta">Jira core invites<br>2022 – 2023</p>
-            </div>
+          <a class="work-row reveal" href="./work/atlassian/">
+            <p class="work-row__year">2023</p>
+            <div class="work-row__field work-row__company"><span class="eyebrow">Company</span><span class="work-row__value">Atlassian</span></div>
+            <div class="work-row__field work-row__case"><span class="eyebrow">Case study</span><span class="work-row__text">An innovative way to bring teams together through integration and better UX.</span></div>
+            <div class="work-row__field work-row__skills"><span class="eyebrow">Skills</span><span class="work-row__text">UX research &amp; strategy, Design thinking, Design systems, Problem framing</span></div>
+            <span class="work-row__view eyebrow" aria-hidden="true">View</span>
+            <div class="work-row__media parallax"><img class="parallax__media" src="./assets/img/atlassian/cover.jpg" alt="Atlassian — Jira core invites" loading="lazy" decoding="async"></div>
+            <span class="work-row__plus" aria-hidden="true"></span>
           </a>
-          <a class="card reveal" href="./work/proptrack/">
-            <div class="card__media parallax"><img class="parallax__media" src="./assets/img/proptrack/cover.jpg" alt="REA Group – PropTrack — PropTrack × ANZ valuations platform" loading="lazy" decoding="async"></div>
-            <div class="card__body">
-              <h3 class="card__title">REA Group – PropTrack</h3>
-              <p class="card__meta">PropTrack × ANZ valuations platform<br>2020 – 2022</p>
-            </div>
+          <a class="work-row reveal" href="./work/proptrack/">
+            <p class="work-row__year">2022</p>
+            <div class="work-row__field work-row__company"><span class="eyebrow">Company</span><span class="work-row__value">REA Group – PropTrack</span></div>
+            <div class="work-row__field work-row__case"><span class="eyebrow">Case study</span><span class="work-row__text">PropTrack × ANZ valuations platform.</span></div>
+            <div class="work-row__field work-row__skills"><span class="eyebrow">Skills</span><span class="work-row__text">UX research, Figma prototyping, Service design, Design system upgrade</span></div>
+            <span class="work-row__view eyebrow" aria-hidden="true">View</span>
+            <div class="work-row__media parallax"><img class="parallax__media" src="./assets/img/proptrack/cover.jpg" alt="REA Group – PropTrack — PropTrack × ANZ valuations platform" loading="lazy" decoding="async"></div>
+            <span class="work-row__plus" aria-hidden="true"></span>
           </a>
-          <a class="card reveal" href="./work/swinburne/">
-            <div class="card__media parallax"><img class="parallax__media" src="./assets/img/swinburne/cover.jpg" alt="Swinburne University — The Swinburne student experience" loading="lazy" decoding="async"></div>
-            <div class="card__body">
-              <h3 class="card__title">Swinburne University</h3>
-              <p class="card__meta">The Swinburne student experience<br>2019 – 2020</p>
-            </div>
+          <a class="work-row reveal" href="./work/swinburne/">
+            <p class="work-row__year">2020</p>
+            <div class="work-row__field work-row__company"><span class="eyebrow">Company</span><span class="work-row__value">Swinburne University</span></div>
+            <div class="work-row__field work-row__case"><span class="eyebrow">Case study</span><span class="work-row__text">The Swinburne student experience.</span></div>
+            <div class="work-row__field work-row__skills"><span class="eyebrow">Skills</span><span class="work-row__text">UX research, Rapid prototyping and coding, Service design, Design system build</span></div>
+            <span class="work-row__view eyebrow" aria-hidden="true">View</span>
+            <div class="work-row__media parallax"><img class="parallax__media" src="./assets/img/swinburne/cover.jpg" alt="Swinburne University — The Swinburne student experience" loading="lazy" decoding="async"></div>
+            <span class="work-row__plus" aria-hidden="true"></span>
           </a>
-          <a class="card reveal" href="./work/officeworks/">
-            <div class="card__media parallax"><img class="parallax__media" src="./assets/img/officeworks/cover.jpg" alt="Officeworks — Banner blindness" loading="lazy" decoding="async"></div>
-            <div class="card__body">
-              <h3 class="card__title">Officeworks</h3>
-              <p class="card__meta">Banner blindness<br>2018 – 2019</p>
-            </div>
+          <a class="work-row reveal" href="./work/officeworks/">
+            <p class="work-row__year">2019</p>
+            <div class="work-row__field work-row__company"><span class="eyebrow">Company</span><span class="work-row__value">Officeworks</span></div>
+            <div class="work-row__field work-row__case"><span class="eyebrow">Case study</span><span class="work-row__text">Banner blindness research.</span></div>
+            <div class="work-row__field work-row__skills"><span class="eyebrow">Skills</span><span class="work-row__text">UX research, A/B testing, Design system templating, Outcomes reporting</span></div>
+            <span class="work-row__view eyebrow" aria-hidden="true">View</span>
+            <div class="work-row__media parallax"><img class="parallax__media" src="./assets/img/officeworks/cover.jpg" alt="Officeworks — Banner blindness" loading="lazy" decoding="async"></div>
+            <span class="work-row__plus" aria-hidden="true"></span>
           </a>
         </div>
       </div>
@@ -108,9 +124,27 @@
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p>Thanks for visiting.</p>
-      <p><a href="mailto:hello@davidnewman.com.au">hello@davidnewman.com.au</a></p>
-      <p>© <span data-year>2026</span> David Newman. All rights reserved.</p>
+      <p class="site-footer__hello">Say hello …</p>
+      <div class="site-footer__group site-footer__contact">
+        <h2 class="site-footer__heading">Contact</h2>
+        <ul class="site-footer__links">
+          <!-- TODO: replace with the real LinkedIn profile URL -->
+          <li><a href="https://www.linkedin.com/in/YOUR-PROFILE/" rel="me noopener">LinkedIn</a></li>
+          <li><a href="mailto:hello@davidnewman.com.au">hello@davidnewman.com.au</a></li>
+          <li><a href="tel:+61435077598">0435 077 598</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__group site-footer__projects">
+        <h2 class="site-footer__heading">Projects</h2>
+        <ul class="site-footer__links">
+            <li><a href="./work/rio-tinto/">Mobile frontline app</a></li>
+            <li><a href="./work/atlassian/">Jira core invites</a></li>
+            <li><a href="./work/proptrack/">Property valuations platform</a></li>
+            <li><a href="./work/swinburne/">Swinburne student experience</a></li>
+            <li><a href="./work/officeworks/">Banner blindness research</a></li>
+        </ul>
+      </div>
+      <p class="site-footer__copy">© <span data-year>2026</span> David Newman. All rights reserved.</p>
     </div>
   </footer>
 </body>

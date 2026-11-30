@@ -18,7 +18,7 @@
     toggle.setAttribute("aria-pressed", "false");
     const svgNamespace = "http://www.w3.org/2000/svg";
     const themeIcon = document.createElementNS(svgNamespace, "svg");
-    themeIcon.className = "theme-toggle__icon";
+    themeIcon.setAttribute("class", "theme-toggle__icon");
     themeIcon.setAttribute("viewBox", "0 -960 960 960");
     themeIcon.setAttribute("aria-hidden", "true");
     toggle.appendChild(themeIcon);
@@ -258,22 +258,35 @@
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // Case-study table of contents: highlight the section in view
-  const tocLinks = document.querySelectorAll(".cs-toc a[href^='#']");
-  if (tocLinks.length && "IntersectionObserver" in window) {
-    const byId = new Map([...tocLinks].map((a) => [a.getAttribute("href").slice(1), a]));
-    const spy = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          tocLinks.forEach((a) => a.classList.remove("is-active"));
-          byId.get(entry.target.id)?.classList.add("is-active");
-        }
-      }
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    byId.forEach((_, id) => {
-      const section = document.getElementById(id);
-      if (section) spy.observe(section);
-    });
+  // Case-study section nav: mark the section in view (aria-current + .is-active for the old .cs-toc).
+  // The active section is the last one whose top has passed 40% of the viewport height.
+  const spyLinks = [...document.querySelectorAll(".cs-switch a[href^='#'], .cs-toc a[href^='#']")];
+  const spyTargets = spyLinks
+    .map((link) => ({ link, section: document.getElementById(link.getAttribute("href").slice(1)) }))
+    .filter((item) => item.section);
+  if (spyTargets.length) {
+    let current = null;
+    const updateSpy = () => {
+      const line = window.innerHeight * 0.4;
+      let active = spyTargets[0];
+      for (const item of spyTargets) if (item.section.getBoundingClientRect().top <= line) active = item;
+      if (active === current) return;
+      current = active;
+      spyTargets.forEach(({ link }) => {
+        const on = link === active.link;
+        link.classList.toggle("is-active", on);
+        if (on) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    let spyTicking = false;
+    window.addEventListener("scroll", () => {
+      if (spyTicking) return;
+      spyTicking = true;
+      window.requestAnimationFrame(() => { updateSpy(); spyTicking = false; });
+    }, { passive: true });
+    window.addEventListener("resize", updateSpy);
+    updateSpy();
   }
 
   // Footer year

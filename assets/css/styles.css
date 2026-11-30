@@ -12,34 +12,214 @@
 @font-face { font-family: "Ogg"; src: url("../fonts/Ogg-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Ogg"; src: url("../fonts/Ogg-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 
-/* 2. Tokens --------------------------------------------------------------- */
+/* 2. Tokens ---------------------------------------------------------------
+   Mirrors the Figma file "Website 2.0" variable collections:
+     Color Uber  → primitive palette (only the swatches DN uses are listed)
+     DN          → semantic colour roles, Light-theme / Dark-theme modes
+     Typography  → type ramp, Desktop / Mobile modes (mobile < 48rem)
+     Scale       → space, weights, gutters
+   Legacy names (--color-bg, --fs-lg …) alias the new ones so existing rules keep working.
+   ------------------------------------------------------------------------- */
+
+/* Color Uber (primitives) */
+:root {
+  --uber-coral-100: #fde6e6;
+  --uber-coral-400: #f59999;
+  --uber-coral-600: #ea4444;
+  --uber-coral-700: #e31a1a;
+
+  --uber-gray-25: #fafafb;
+  --uber-gray-50: #f9f9fa;
+  --uber-gray-100: #f8f8f9;
+  --uber-gray-200: #f1f1f1;
+  --uber-gray-300: #e5e5e4;
+  --uber-gray-400: #d6d6d5;
+  --uber-gray-500: #c0c0c0;
+  --uber-gray-600: #979797;
+  --uber-gray-750: #707070;
+  --uber-gray-900: #262626;
+  --uber-gray-950: #131313;
+  --uber-gray-1000: #000000;
+
+  --uber-green-100: #eff8ef;
+  --uber-green-200: #e4f3e4;
+  --uber-green-300: #daefda;
+  --uber-green-800: #57ad57;
+  --uber-green-1400: #2c5a2e;
+  --uber-green-1600: #254325;
+
+  --uber-ember-100: #feeee8;
+  --uber-ember-200: #f8ddd3;
+  --uber-ember-300: #fcd6c8;
+  --uber-ember-800: #e7531f;
+  --uber-ember-1400: #a42105;
+  --uber-ember-1600: #7a1f0e;
+
+  --uber-ocean-100: #eaf2fa;
+  --uber-ocean-200: #dceaf7;
+  --uber-ocean-800: #2473bd;
+  --uber-ocean-1400: #133b65;
+  --uber-ocean-1600: #16314d;
+}
+
+/* DN (semantic colour) — Light-theme */
 :root {
   color-scheme: light;
 
-  /* colour */
-  --color-bg: #f8f8f6;
-  --color-fg: #131313;
-  --color-body: #1a1a1a;
-  --color-muted: #6b6b6b;
-  --color-line: #e6e6e6;
-  --color-surface: #f5f5f4;
-  --color-inverse-bg: #0b0b0b;
+  --color-primary: var(--uber-coral-600);
+  --color-on-primary: var(--uber-coral-100);
+  --color-secondary: var(--uber-gray-950);
+  --color-on-secondary: var(--uber-coral-700);
+  --color-tertiary: var(--uber-coral-400);
+  --color-on-tertiary: var(--uber-gray-25);
+  --color-background: var(--uber-gray-100);
+  --color-on-background: var(--uber-gray-950);
+  --color-background-lower: var(--uber-gray-200);
+  --color-surface: var(--uber-gray-50);
+  --color-on-surface: var(--uber-gray-900);
+  --color-inverse-background: #0b0b0b;
   --color-inverse-fg: #ffffff;
-  /* --color-accent: #db4a41; */
-  --color-accent: #d42d23;
+  --color-type-body: var(--uber-gray-900);
+  --color-type-title: var(--uber-gray-1000);
+  --color-type-subtle: var(--uber-gray-750);
+  --color-border: var(--uber-gray-750);
+  --color-success: var(--uber-green-800);
+  --color-on-success: var(--uber-green-100);
+  --color-success-container: var(--uber-green-300);
+  --color-on-success-container: var(--uber-green-1600);
+  --color-error: var(--uber-ember-800);
+  --color-on-error: var(--uber-ember-100);
+  --color-error-container: var(--uber-ember-300);
+  --color-on-error-container: var(--uber-ember-1600);
+  --color-information: var(--uber-ocean-800);
+  --color-on-information: var(--uber-ocean-100);
+  --color-information-container: var(--uber-ocean-100);
+  --color-on-information-container: var(--uber-ocean-1600);
 
+  /* hairline dividers (lighter than Color/Border, which is used for metric rules) */
+  --color-line: var(--uber-gray-300);
+}
+
+/* DN (semantic colour) — Dark-theme */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-primary: var(--uber-coral-600);
+  --color-on-primary: var(--uber-gray-1000);
+  --color-secondary: var(--uber-gray-50);
+  --color-on-secondary: var(--uber-coral-400);
+  --color-tertiary: var(--uber-gray-600);
+  --color-on-tertiary: var(--uber-gray-1000);
+  --color-background: var(--uber-gray-950);
+  --color-on-background: var(--uber-gray-400);
+  --color-background-lower: var(--uber-gray-1000);
+  --color-surface: var(--uber-gray-1000);
+  --color-on-surface: var(--uber-gray-50);
+  --color-inverse-background: #f5f5f4;
+  --color-inverse-fg: #111111;
+  --color-type-body: var(--uber-gray-300);
+  --color-type-title: var(--uber-gray-25);
+  --color-type-subtle: var(--uber-gray-500);
+  --color-border: #2a2a2a;
+  --color-success: var(--uber-green-200);
+  --color-on-success: var(--uber-green-1600);
+  --color-success-container: var(--uber-green-1400);
+  --color-on-success-container: var(--uber-green-100);
+  --color-error: var(--uber-ember-200);
+  --color-on-error: var(--uber-ember-1600);
+  --color-error-container: var(--uber-ember-1400);
+  --color-on-error-container: var(--uber-ember-100);
+  --color-information: var(--uber-ocean-200);
+  --color-on-information: var(--uber-ocean-1600);
+  --color-information-container: var(--uber-ocean-1400);
+  --color-on-information-container: var(--uber-ocean-100);
+
+  --color-line: #2a2a2a;
+}
+
+/* Typography — Desktop mode */
+:root {
+  --type-display-size: 2.5rem;        /* 40 */
+  --type-display-lh: 2.75rem;         /* 44 */
+  --type-display-tracking: -0.5px;
+  --type-display-weight: var(--weight-book);
+
+  --type-title-size: 2.125rem;        /* 34 */
+  --type-title-lh: 2.3375rem;         /* 37.4 */
+  --type-title-tracking: -0.5px;
+  --type-title-weight: var(--weight-book);
+
+  --type-large-body-size: 1.75rem;    /* 28 */
+  --type-large-body-lh: 1.925rem;     /* 30.8 */
+  --type-large-body-tracking: -0.1px;
+  --type-large-body-weight: var(--weight-book);
+
+  --type-body-size: 1rem;             /* 16 */
+  --type-body-lh: 1.3rem;             /* 20.8 */
+  --type-body-tracking: -0.3px;
+  --type-body-weight: var(--weight-medium);
+
+  --type-overline-size: 0.8rem;       /* 12.8 */
+  --type-overline-lh: 0.8rem;         /* 12.8 */
+  --type-overline-tracking: 1.1px;
+  --type-overline-weight: var(--weight-book);
+
+  --type-meta-size: 0.875rem;         /* 14 */
+  --type-meta-lh: 1.1375rem;          /* 18.2 */
+  --type-meta-tracking: 0;
+  --type-meta-weight: var(--weight-book);
+
+  --type-dates-size: 1.375rem;        /* 22 */
+  --type-dates-lh: 1.625rem;          /* 26 */
+  --type-dates-tracking: 0;
+  --type-dates-weight: var(--weight-black);
+}
+
+/* Typography — Mobile mode */
+@media (max-width: 47.99rem) {
+  :root {
+    --type-display-size: 2.375rem;    /* 38 */
+    --type-display-lh: 2.6125rem;     /* 41.8 */
+    --type-title-size: 1.875rem;      /* 30 */
+    --type-title-lh: 2.0625rem;       /* 33 */
+    --type-large-body-size: 1.375rem; /* 22 */
+    --type-large-body-lh: 1.5125rem;  /* 24.2 */
+    --type-body-size: 0.875rem;       /* 14 */
+    --type-body-lh: 1.1375rem;        /* 18.2 */
+    --type-overline-size: 0.625rem;   /* 10 */
+    --type-overline-lh: 0.625rem;     /* 10 */
+    --type-overline-tracking: 1.3px;
+    --type-meta-size: 0.75rem;        /* 12 */
+    --type-meta-lh: 0.975rem;         /* 15.6 */
+    --type-dates-size: 1.25rem;       /* 20 */
+  }
+}
+
+/* Scale + legacy aliases */
+:root {
+  /* weights — Figma names; CircularStd ships 400/500/700, so 600 renders as 700 */
+  --weight-book: 400;
+  --weight-medium: 500;
+  --weight-bold: 600;
+  --weight-black: 700;
+
+  /* legacy colour names → DN roles */
+  --color-bg: var(--color-background);
+  --color-fg: var(--color-on-background);
+  --color-body: var(--color-type-body);
+  --color-muted: var(--color-type-subtle);
+  --color-inverse-bg: var(--color-inverse-background);
+  --color-accent: var(--color-primary);
 
   /* type */
   --font-sans: "CircularStd", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-serif: "Ogg", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --fs-xs: 0.875rem;
+  --fs-xs: var(--type-meta-size);
   --fs-sm: 1rem;
   --fs-md: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
-  /* --fs-lg: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); */
-  --fs-lg: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem); /* 28px from ~1155px wide, 22px on phones */
-  --fs-xl: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
-  /* --fs-display: clamp(2.75rem, 1.2rem + 6vw, 5.25rem); */
-  --fs-display: max(2rem, 2.7vw); /* 2.7vw on desktop, never below 32px */
+  --fs-lg: var(--type-large-body-size);
+  --fs-xl: var(--type-title-size);
+  --fs-display: var(--type-display-size);
   --lh-tight: 1.08;
   --lh-snug: 1;
   --lh-body: 1.1;
@@ -55,9 +235,9 @@
   --space-4: 1.5rem;
   --space-5: 2.5rem;
   --space-6: 4rem;
-  --space-7: clamp(4rem, 3rem + 5vw, 8rem);
-  --space-8: clamp(8rem, 6rem + 10vw, 16rem);
-  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --space-7: clamp(4rem, 3rem + 5vw, 8rem);    /* Figma Space/7 = 128, reached on desktop */
+  --space-8: clamp(8rem, 6rem + 10vw, 16rem);  /* Figma Space/8 = 256, reached on desktop */
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem); /* Gutters/Mobile 16 → Gutters/Desktop 40 */
   --grid-columns: 12;
   --grid-column-half: 4;
   --grid-column-full: 10;
@@ -83,19 +263,6 @@
 }
 /* Small-viewport units stop the hero jumping when the mobile URL bar shows/hides */
 @supports (height: 1svh) { :root { --vh-hero: 75svh; } }
-
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --color-bg: #0c0c0c;
-  --color-fg: #f5f5f4;
-  --color-body: #e6e6e6;
-  --color-muted: #b5b5b0;
-  --color-line: #2a2a2a;
-  --color-surface: #171717;
-  --color-inverse-bg: #f5f5f4;
-  --color-inverse-fg: #111111;
-  --color-accent: #ff8a7a;
-}
 
 /* 3. Base ----------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -170,6 +337,8 @@ ul { padding-left: 1.2em; }
 
 /* 5. Components ----------------------------------------------------------- */
 /* header */
+:root { --header-h: 4.5rem; }                       /* header row height, used by sticky elements */
+@media (max-width: 47.99rem) { :root { --header-h: 3.75rem; } }
 .site-header {
   position: sticky; top: 0; z-index: 50;
   background: color-mix(in srgb, var(--color-bg) 88%, transparent);
@@ -180,24 +349,37 @@ ul { padding-left: 1.2em; }
 .site-header.is-scrolled { border-bottom-color: none; }
 .site-header__inner {
   display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-  align-items: center; column-gap: var(--grid-gutter); min-height: 4.5rem;
+  align-items: center; column-gap: var(--grid-gutter); min-height: var(--header-h);
 }
+/* Figma "<nav> Main Nav": brand on col 3, Work / About / Contact on cols 8 / 9 / 10, toggle on col 12.
+   All text uses the Overline type token. */
 .site-header__actions {
-  grid-column: 11 / -1; display: flex; align-items: center; justify-self: end; gap: var(--space-3);
+  grid-column: 12 / -1; display: flex; align-items: center; justify-self: end; gap: var(--space-3);
 }
 .brand {
-  grid-column: 3 / span 3; justify-self: start; align-self: center;
-  font-weight: var(--subtitle-weight); color: var(--color-fg); text-decoration: none; text-transform: uppercase; letter-spacing: var(--subtitle-letter-spacing); font-size: var(--subtitle-size);
+  grid-column: 3 / span 5; justify-self: start; align-self: center;
+  font-size: var(--type-overline-size); font-weight: var(--type-overline-weight);
+  letter-spacing: var(--type-overline-tracking); line-height: var(--subtitle-line-height);
+  color: var(--color-type-subtle); text-decoration: none; text-transform: uppercase; white-space: nowrap;
 }
-.nav {
-  grid-column: var(--grid-middle) / span 3; display: flex; justify-self: start; align-items: center;
-}
-.nav ul { display: flex; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+.brand:hover { color: var(--color-on-background); }
+.nav { grid-column: var(--grid-middle) / span 3; display: grid; grid-template-columns: subgrid; align-items: center; }
+.nav ul { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; list-style: none; margin: 0; padding: 0; }
+.nav li { min-width: 0; }
+
+/* Figma "Link" — Secondary variant: Enabled = on-background, Active = trailing dot, Hover = dotted underline */
 .nav a {
-  text-decoration: none; font-weight: var(--subtitle-weight); color: var(--color-fg); text-transform: uppercase; letter-spacing: var(--subtitle-letter-spacing); font-size: var(--subtitle-size); line-height: var(--subtitle-line-height); transition: color 200ms ease;
+  display: inline-flex; align-items: center; gap: 0.45em; white-space: nowrap;
+  font-size: var(--type-overline-size); font-weight: var(--type-overline-weight);
+  letter-spacing: var(--type-overline-tracking); line-height: var(--type-overline-lh);
+  color: var(--color-on-background); text-decoration: none; text-transform: uppercase;
+  text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: transparent;
+  text-underline-offset: 0.35em; transition: text-decoration-color 200ms ease;
 }
-.nav a[aria-current="page"] { color: var(--color-accent); }
-.brand { white-space: nowrap; line-height: var(--subtitle-line-height); }
+.nav a:hover { color: var(--color-on-background); text-decoration-color: currentColor; }
+.nav a[aria-current="page"]::after {
+  content: ""; flex: none; width: 0.6em; height: 0.6em; border-radius: 50%; background: currentColor;
+}
 
 /* Scroll-linked brand: "Product Design strategy / of David Newman" → "DAVID NEWMAN" (bold).
    --brand-p goes 0 → 1 over the first part of the scroll (set in main.js). */
@@ -229,43 +411,98 @@ ul { padding-left: 1.2em; }
 }
 .theme-toggle:hover { background: var(--color-surface); }
 .theme-toggle:active { transform: translateY(1px); }
-.theme-toggle__icon { display: block; width: 20px; height: 20px; background: transparent; }
-/* Tablet & phone: brand | nav | toggle on one row, sized to content */
+.theme-toggle__icon, .theme-toggle svg { display: block; width: 20px; height: 20px; background: transparent; }
+/* Tablet: columns are too narrow for one link per column, so the links flow from col 7 */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .brand { grid-column: 3 / span 4; }
+  .nav { grid-column: 7 / span 5; display: flex; }
+  .nav ul { display: flex; gap: var(--space-5); }
+}
+/* Phone — Figma mobile "<nav> Main Nav" (393 frame): one 60px row on the 12-col grid with
+   16px margins and 8px gutters. Brand cols 1–4, Work col 5, About col 7, Contact col 9, toggle col 12. */
 @media (max-width: 47.99rem) {
-  .site-header__inner { grid-template-columns: minmax(0, 1fr) auto auto; }
-  .brand { grid-column: 1; }
-  .nav { grid-column: 2; }
-  .nav ul { gap: var(--space-4); }
-  .nav a { display: inline-block; padding-block: 0.5rem; } /* bigger tap target */
-  .site-header__actions { grid-column: 3; }
-  .theme-toggle { width: 2.75rem; height: 2.75rem; } /* 44px tap target, icon unchanged */
+  .site-header__inner { column-gap: 0.5rem; }
+  .brand { grid-column: 1 / span 4; white-space: normal; }
+  .brand__line { max-height: calc((1 - var(--a)) * 2lh); } /* intro may wrap to two lines */
+  .brand__of { display: none; }                          /* no room for "of" in 4 columns */
+  .brand__name { display: block; white-space: nowrap; }
+  .nav { grid-column: 5 / span 7; }
+  .nav li:nth-child(1) { grid-column: 1 / span 2; }
+  .nav li:nth-child(2) { grid-column: 3 / span 2; }
+  .nav li:nth-child(3) { grid-column: 5 / span 3; }
+  .nav a { padding-block: 1.25rem; } /* 60px-tall tap target, as the Figma Link instances */
+  .site-header__actions { grid-column: 12 / -1; }
+  .theme-toggle { width: 2.75rem; height: 2.75rem; margin-right: -0.625rem; } /* 44px tap target; icon edge stays on the margin */
 }
-/* Small phones: brand on its own row, nav + toggle below */
-@media (max-width: 35.99rem) {
-  .site-header__inner {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: var(--space-2); padding-block: var(--space-2);
-  }
-  .brand { grid-column: 1 / -1; grid-row: 1; font-size: 1rem; }
-  .nav { grid-column: 1 / span 2; grid-row: 2; }
-  .nav ul { gap: var(--space-3); }
-  .nav a { font-size: 0.75rem; }
-  .site-header__actions { grid-column: 3; grid-row: 2; }
-}
+/* Below 360px the 2-column link slots get too narrow for "WORK ●": tighten the link tracking */
+@media (max-width: 22.49rem) { .nav a { letter-spacing: 0.5px; } }
 
-/* footer */
-.site-footer { border-top: 1px solid var(--color-line); padding-block: var(--space-5); font-size: var(--fs-xs); }
-.site-footer__inner { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; }
-.site-footer a { text-decoration: none; }
+/* footer — Figma "<section> Footer": "Say hello" on cols 3–7, Contact / Projects on col 8,
+   copyright bottom-aligned with the Projects list; 128px padding (64 on phones) */
+.site-footer { padding-block: var(--space-7); }
+.site-footer__inner { row-gap: var(--space-5); align-items: start; }
+.site-footer__inner > * { grid-column: 1 / -1; margin: 0; }
+.site-footer__hello {
+  font-size: var(--type-display-size); line-height: var(--type-display-lh); letter-spacing: var(--type-display-tracking);
+  font-weight: var(--type-display-weight); color: var(--color-on-background);
+}
+.site-footer__heading {
+  font-size: var(--type-body-size); line-height: var(--type-body-lh); letter-spacing: var(--type-body-tracking);
+  font-weight: 700; color: var(--color-on-background); margin: 0 0 var(--space-3);
+}
+.site-footer__links { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
+.site-footer__links a {
+  display: inline-flex; align-items: center; gap: 0.45em; text-transform: uppercase;
+  font-size: var(--type-overline-size); line-height: var(--type-overline-lh); letter-spacing: var(--type-overline-tracking);
+  color: var(--color-on-background); text-decoration: underline dotted transparent; text-underline-offset: 0.35em;
+  transition: text-decoration-color 200ms ease;
+}
+.site-footer__links a:hover { color: var(--color-on-background); text-decoration-color: currentColor; }
+.site-footer__links a[aria-current]::after { content: ""; flex: none; width: 0.6em; height: 0.6em; border-radius: 50%; background: currentColor; }
+.site-footer__copy { font-size: var(--type-meta-size); line-height: var(--type-meta-lh); color: var(--color-type-subtle); }
+@media (min-width: 48rem) {
+  .site-footer__hello { grid-column: 3 / span 5; grid-row: 1; }
+  .site-footer__contact { grid-column: 8 / span 4; grid-row: 1; }
+  .site-footer__projects { grid-column: 8 / span 4; grid-row: 2; margin-top: var(--space-5); }
+  .site-footer__copy { grid-column: 3 / span 5; grid-row: 2; align-self: end; }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .site-footer__hello, .site-footer__copy { grid-column: 1 / span 6; }
+  .site-footer__contact, .site-footer__projects { grid-column: 7 / -1; }
+}
+@media (max-width: 47.99rem) { .site-footer { padding-block: var(--space-6); } }
 
 /* text */
-.eyebrow { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-fg); margin-bottom: var(--space-3); padding-left:1px }
+.eyebrow { font-size: var(--type-overline-size); line-height: var(--type-overline-lh); font-weight: var(--type-overline-weight); text-transform: uppercase; letter-spacing: var(--type-overline-tracking); color: var(--color-fg); margin-bottom: var(--space-2); padding-left:1px }
 .section--inverse .eyebrow { color: #a3a3a3; }
-.display { font-size: var(--fs-display); line-height: var(--lh-snug); letter-spacing: var(--ls-heading); color: var(--color-fg); padding-bottom: 104px; }
-.lead { font-size: var(--fs-lg); line-height: var(--lh-body); max-width: 52rem; color: var(--color-body); }
-.title { font-size: var(--fs-lg); font-weight: 700; line-height: var(--lh-snug); margin-bottom: var(--space-3); }
+.display { font-size: var(--type-display-size); line-height: var(--type-display-lh); font-weight: var(--type-display-weight); letter-spacing: var(--type-display-tracking); color: var(--color-fg); }
+.lead { font-size: var(--type-large-body-size); line-height: var(--type-large-body-lh); font-weight: var(--type-large-body-weight); letter-spacing: var(--type-large-body-tracking); max-width: 52rem; color: var(--color-body); }
+/* Figma: case-study headings are Large Body set Bold; .title--lg is the Title token set Bold */
+.title { font-size: var(--type-large-body-size); line-height: var(--type-large-body-lh); letter-spacing: var(--type-large-body-tracking); font-weight: 700; color: var(--color-type-title); margin-bottom: var(--space-3); }
+.title--lg { font-size: var(--type-title-size); line-height: var(--type-title-lh); letter-spacing: var(--type-title-tracking); color: var(--color-on-background); }
 h2.title { grid-column: span var(--grid-column-full); }
 .subtle { color: var(--color-muted); } 
+/* Figma Typography "Meta" — small supporting text (dates, captions, labels) */
+.meta { font-size: var(--type-meta-size); line-height: var(--type-meta-lh, 1.3); color: var(--color-type-subtle); }
+
+/* Figma "Link" atom (Code Connect: figma/Link.figma.ts).
+   Variant → .link--primary | --secondary | --tertiary (colour roles of the same name).
+   State: Enabled = default · Hover = dotted underline · Active = aria-current (trailing dot)
+          Un-active = .link--unactive (subtle) · Disabled = aria-disabled="true" (subtle, not clickable) */
+.link {
+  display: inline-flex; align-items: center; gap: 0.45em; white-space: nowrap;
+  font-size: var(--type-overline-size); line-height: var(--type-overline-lh); font-weight: var(--type-overline-weight);
+  letter-spacing: var(--type-overline-tracking); text-transform: uppercase;
+  color: var(--color-secondary); text-decoration: underline dotted transparent; text-underline-offset: 0.35em;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
+}
+.link--primary { color: var(--color-primary); }
+.link--secondary { color: var(--color-secondary); }
+.link--tertiary { color: var(--color-tertiary); }
+.link:hover { text-decoration-color: currentColor; }
+.link[aria-current]::after { content: ""; flex: none; width: 0.6em; height: 0.6em; border-radius: 50%; background: currentColor; }
+.link--unactive, .link[aria-disabled="true"] { color: var(--color-type-subtle); }
+.link[aria-disabled="true"] { pointer-events: none; }
 .prose { max-width: var(--measure); font-size: var(--fs-md); grid-column: span var(--grid-column-half); }
 .prose h3 { font-size: var(--fs-lg); margin-bottom: var(--space-3); }
 .prose ul { margin: 0 0 var(--space-3); }
@@ -279,6 +516,7 @@ h2.title { grid-column: span var(--grid-column-full); }
 }
 .button:hover { background: var(--color-accent); color: #fff; }
 .accent { color: var(--color-accent); }
+.nowrap { white-space: nowrap; }
 .expressive { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 /* project cards */
 .cards { display: grid; gap: var(--space-7) var(--space-4); grid-column: 1 / span var(--grid-columns); grid-template-columns: subgrid; }
@@ -308,26 +546,105 @@ h2.title { grid-column: span var(--grid-column-full); }
 .skills { list-style: none; padding: 0; margin: 0; font-size: var(--fs-lg); line-height: var(--lh-body); }
 
 /* case study */
-.cs { min-height: var(--vh-hero); align-items: center;} /* min-height: grows instead of overflowing */
-.cs-hero { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); grid-column: 1 / span 12; gap: var(--space-4); align-items: start;}
-.cs-hero p {grid-column: 1 / span 2;}
-.cs-hero__title { grid-column: 3 / span 4; letter-spacing: -0.01em; margin-bottom: var(--space-4); margin-top: -8px; }
-.cs-meta { display: grid; grid-template-columns: repeat(4, 1fr); grid-column: var(--grid-middle) / span 3; gap: var(--space-4); margin-top: 0; padding-top: 0; line-height: var(--lh-body); }
-@media (min-width: 48rem) { .cs-meta { grid-template-columns: repeat(3, 1fr); } }
-.cs-meta dt { font-size: var(--fs-xs); color: var(--color-fg); text-transform: uppercase; letter-spacing: var(--ls-eyebrow); margin-bottom: var(--space-3); }
-.cs-meta dd { margin: 0; color: var(--color-body); line-height: var(--lh-open); margin-bottom: var(--space-4); }
-.cs-cover img { width: 100%; border-radius: var(--radius); }
+/* Figma "<section> Case Study Hero": 128px above and below; breadcrumb col 1, title col 3–6,
+   Role col 8, Services col 9–10, all sitting on the same first baseline */
+.cs { padding-block: var(--space-8); } /* 128 section gap + 128 inner padding = 256 at desktop */
+.cs-hero { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; row-gap: var(--space-5); align-items: baseline; }
+.cs-hero > .eyebrow { grid-column: 1 / span 2; margin: 0; color: var(--color-type-subtle); }
+.cs-hero > .eyebrow a { color: var(--color-primary); text-decoration: none; }
+.cs-hero > .eyebrow a:hover { text-decoration: underline dotted; }
+.cs-hero__title { grid-column: 3 / span 4; }
+.cs-hero__title .title { margin-bottom: var(--space-3); }
+.cs-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--grid-gutter); grid-column: 8 / span 3; margin: 0; }
+@media (min-width: 64rem) {
+  .cs-meta { grid-template-columns: subgrid; }
+  .cs-meta > div:first-child { grid-column: 1; }
+  .cs-meta > div:nth-child(2) { grid-column: 2 / span 2; }
+}
+.cs-meta dt {
+  font-size: var(--type-overline-size); line-height: var(--type-overline-lh); letter-spacing: var(--type-overline-tracking);
+  text-transform: uppercase; color: var(--color-type-subtle); margin-bottom: var(--space-3);
+}
+.cs-meta dd {
+  font-size: var(--type-meta-size); line-height: var(--type-meta-lh); letter-spacing: var(--type-meta-tracking);
+  color: var(--color-type-body); margin: 0 0 var(--space-4);
+}
+.cs-cover img { width: 100%; border-radius: 0; }
+@media (min-width: 48rem) { .cs-cover img { aspect-ratio: 1728 / 800; height: auto; object-fit: cover; } }
+
+/* On-page nav: Figma "Link" Secondary — Un-active = subtle, Active = on-background + dot */
 .cs-toc { grid-column: 1 / span 2; position: sticky; top: 6.4rem; align-self: start; }
 .cs-toc ol { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
-.cs-toc a { text-decoration: none; color: var(--color-muted); }
-.cs-toc a:hover, .cs-toc a.is-active { color: var(--color-accent); border: 1px solid var(--color-accent);padding: 4px 12px 5px;border-radius: 24px;margin-left: -12px; }
+.cs-toc a {
+  display: inline-flex; align-items: center; gap: 0.45em; white-space: nowrap; text-decoration: none; text-transform: uppercase;
+  font-size: var(--type-overline-size); line-height: var(--type-overline-lh); letter-spacing: var(--type-overline-tracking);
+  color: var(--color-type-subtle); transition: color 200ms ease;
+}
+.cs-toc a:hover, .cs-toc a.is-active { color: var(--color-on-background); }
+.cs-toc a.is-active::after { content: ""; flex: none; width: 0.6em; height: 0.6em; border-radius: 50%; background: currentColor; }
+
 .cs-section { grid-column:  3 / span 10; display: grid; grid-template-columns: subgrid; min-width: 0; scroll-margin-top: 6rem; }
+
+/* Figma "<Section> Case Study Spaces": one section nav on cols 1–2 (sticky), and the sections on
+   cols 3–12 (.cs-sections is a 10-col subgrid): text on cols 3–6, Process / Metrics from col 8,
+   carousel from col 3. Tablet: aside drops under the text. Phone: the nav is a bar above the text. */
+.cs-sections { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.cs-section--full { grid-column: 1 / -1; }
+.cs-section__body, .cs-section__aside { grid-column: 1 / -1; min-width: 0; }
+.cs-section__aside { margin-top: var(--space-5); }
+@media (min-width: 48rem) {
+  .cs-body > .cs-switch { grid-column: 1 / span 2; grid-row: 1; align-self: start; }
+  .cs-sections { grid-column: 3 / -1; grid-row: 1; grid-template-columns: subgrid; }
+}
+@media (min-width: 64rem) {
+  .cs-section--full > .cs-section__body { grid-column: 1 / span 4; align-self: baseline; }
+  .cs-section--full > .cs-section__aside { grid-column: 6 / span 4; grid-row: 1; margin-top: 0; align-self: baseline; }
+  .cs-section--full > .cs-section__aside--narrow { grid-column: 6 / span 3; }
+}
+
+/* Section switch — Figma "Space-switch" using Link Secondary (Un-active / Active + dot) */
+/* One section nav, sticky for the whole case study; main.js sets aria-current on the section in view */
+.cs-switch { position: sticky; top: calc(var(--header-h) + var(--space-5)); z-index: 5; }
+.cs-switch ol { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+.cs-switch a {
+  display: inline-flex; align-items: center; gap: 0.45em; white-space: nowrap; text-decoration: none; text-transform: uppercase;
+  font-size: var(--type-overline-size); line-height: var(--type-overline-lh); letter-spacing: var(--type-overline-tracking);
+  color: var(--color-type-subtle); transition: color 200ms ease;
+}
+.cs-switch a:hover, .cs-switch a[aria-current] { color: var(--color-on-background); }
+.cs-switch a[aria-current]::after { content: ""; flex: none; width: 0.6em; height: 0.6em; border-radius: 50%; background: currentColor; }
+@media (max-width: 47.99rem) {
+  /* Phone: a full-bleed bar pinned under the header, same frosted background as the header */
+  .cs-switch {
+    grid-column: 1 / -1; top: calc(var(--header-h) - 1px); align-self: start;
+    margin: 0 calc(var(--gutter) * -1) var(--space-3); padding: var(--space-3) var(--gutter);
+    background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .cs-switch ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+}
+.cs-section__body .prose { max-width: none; }
+.cs-section__body .prose p,
+.process {
+  font-size: var(--type-body-size); line-height: var(--type-body-lh); letter-spacing: var(--type-body-tracking);
+  font-weight: var(--type-body-weight); color: var(--color-type-body); margin: 0 0 var(--space-2);
+}
+.cs-section__body .prose p:last-child { margin-bottom: 0; }
+.cs-section__body strong { font-weight: 700; }
+.cs-section__aside .eyebrow { color: var(--color-type-title); margin-bottom: var(--space-3); }
+@counter-style circled { system: fixed; symbols: "①" "②" "③" "④" "⑤" "⑥" "⑦" "⑧" "⑨"; suffix: " "; }
+.process { list-style: circled inside; padding: 0; margin: 0; color: var(--color-type-subtle); }
+.process li + li { margin-top: 0; }
+/* Carousel starts on the text column and bleeds off the right edge, 128px below the text */
+.cs-section__body ~ .gallery-scroll { margin: var(--space-7) calc(var(--gutter) * -1) 0 0; }
+.cs-section__body ~ .gallery:not(.gallery--scroll) { margin-top: var(--space-7); }
 .cs-section.grid { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--space-4); }
 /* Zero-specificity default: anything in a section without its own placement spans the full width
    (e.g. a gallery when JS is off or reduced motion is on). Any class rule overrides it. */
 :where(.cs-section > *) { grid-column: 1 / -1; }
 .align-right { grid-column: 6 / span 5; margin-bottom: var(--space-6); }
-.cs-section + .cs-section { margin-top: var(--space-8); }
+.cs-section + .cs-section { margin-top: var(--space-7); }
 .figure { margin: var(--space-5) 0; }
 .figure img { width: 100%; border-radius: var(--radius); }
 .figure figcaption { font-size: var(--fs-xs); color: var(--color-muted); margin-top: var(--space-2); }
@@ -370,6 +687,15 @@ h2.title { grid-column: span var(--grid-column-full); }
 .metric__value { display: block; font-size: var(--fs-xl); font-weight: 700; line-height: 1; }
 .metric__label { display: block; margin-top: var(--space-2); color: var(--color-muted); }
 .metric-group h3 { font-size: var(--fs-md); margin-bottom: var(--space-2); }
+.metrics--stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; margin: 0; }
+.metrics--stack .metric { grid-column: auto; padding: 0.75rem 0 var(--space-5); border-top: 1px solid var(--color-border); }
+.metrics--stack .metric__value {
+  font-size: var(--type-display-size); line-height: var(--type-display-lh); letter-spacing: var(--type-display-tracking);
+  font-weight: var(--type-display-weight); color: var(--color-type-body);
+}
+.metrics--stack .metric__label {
+  margin-top: 0.75rem; font-size: var(--type-meta-size); line-height: var(--type-meta-lh); color: var(--color-type-subtle);
+}
 .next-project { display: grid; gap: var(--space-5); }
 @media (min-width: 48rem) { .next-project { grid-template-columns: repeat(2, 1fr); } }
 
@@ -377,6 +703,7 @@ h2.title { grid-column: span var(--grid-column-full); }
 @media (min-width: 48rem) and (max-width: 63.99rem) {
   .cs-hero__title,
   .cs-meta { grid-column: 3 / -1; }
+  .cs-meta { max-width: 32rem; }
   .cs-section .prose,
   .align-right,
   .metrics { grid-column: 1 / -1; }
@@ -385,7 +712,7 @@ h2.title { grid-column: span var(--grid-column-full); }
 
 /* Case study — phone (<768px): collapse every grid placement to a single full-width column */
 @media (max-width: 47.99rem) {
-  .cs { min-height: 0; padding-block: var(--space-6) var(--space-3); }
+  .cs { padding-block: var(--space-6); }
   .cs-section.grid { row-gap: 0; } /* spacing comes from margins, same as non-grid sections */
   .cs-hero,
   .grid--aside,
@@ -408,10 +735,7 @@ h2.title { grid-column: span var(--grid-column-full); }
   .cs-hero { gap: var(--space-4); }
   .cs-hero .eyebrow { margin-bottom: 0; }
   .cs-hero__title { margin: 0; }
-  .cs-meta {
-    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-4);
-    padding-top: var(--space-4); border-top: 1px solid var(--color-line);
-  }
+  .cs-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-2); margin-top: var(--space-3); }
   .cs-meta dt { margin-bottom: var(--space-2); }
   .cs-meta dd { margin-bottom: var(--space-4); }
 
@@ -419,8 +743,10 @@ h2.title { grid-column: span var(--grid-column-full); }
   .cs-section .lead { font-size: var(--fs-md); line-height: 1.3; }
   .align-right { margin-bottom: var(--space-4); }
   .cs-section + .cs-section { margin-top: var(--space-7); }
+  .cs-section__aside { grid-row: auto; }
+  .cs-section__body ~ .gallery-scroll { margin: var(--space-6) calc(var(--gutter) * -1) 0; }
 
-  .metrics {
+  .metrics:not(.metrics--stack) {
     grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
     gap: var(--space-3); margin: var(--space-4) 0 var(--space-5);
   }
@@ -455,26 +781,109 @@ h2.title { grid-column: span var(--grid-column-full); }
 
 /* 6. Pages ---------------------------------------------------------------- */
 /* .home-hero { padding-block: var(--space-6) var(--space-6); display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); height: 85vh; min-height: 28rem; align-items: center; } */
-.home-hero { padding-block: 0; display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); height: calc(97.5vh - 72px); min-height: 28rem; align-items: center; }
+/* Figma "Section Hero": 592px tall, 128px below the nav and above Context; headline on cols 2–6 */
+.home-hero { padding-block: 0; margin-block: var(--space-7); display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); min-height: 37rem; align-items: center; }
 
-.home-hero > h1 { grid-column: 3 / span 8; }
+.home-hero > h1 { grid-column: 2 / span 5; }
+/* Figma "Section Context": Context on cols 3–6, Skills on cols 8–11 */
+@media (min-width: 64rem) { .grid--inset > .grid--aside { grid-column: 6 / span 4; } }
 /* .home-hero p { grid-column: 2 / span 6; } */
 /* .home-hero .display { max-width: 18ch; } */
 .home-hero__cta { margin-top: var(--space-5); }
 .portrait-frame { grid-column: 9 / span 3; border-radius: 100%; overflow: hidden; max-width: 28rem; max-height: 28rem; aspect-ratio: 1 / 1;  }
+/* Figma "Shape Set": 380px square, clipped to the rotated-pill blob, centred on cols 7–10 */
+.home-hero { position: relative; }
+.home-hero > h1 { grid-row: 1; position: relative; z-index: 1; }
+.home-hero > .portrait-blob { grid-column: 7 / span 4; grid-row: 1; justify-self: center; width: min(100%, 23.75rem); aspect-ratio: 1; clip-path: url(#portrait-shape); }
+.portrait-blob img { width: 100%; height: 100%; object-fit: cover; background: var(--color-surface); }
+
+/* Home project rows — Figma "<section> Case Study Thumbnails"
+   Desktop: year col 1, company cols 2–3, case study cols 4–6, skills cols 8–10;
+   image cols 3–11 below with "View" on col 1 and a + mark on col 12. */
+.work-list { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: var(--space-6); margin-top: var(--space-6); }
+.work-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-2); row-gap: var(--space-3); color: inherit; text-decoration: none; }
+.work-row__year {
+  margin: 0; font-size: var(--type-dates-size); line-height: var(--type-dates-lh); font-weight: var(--type-dates-weight); color: var(--color-type-body);
+}
+.work-row__field { display: flex; flex-direction: column; min-width: 0; }
+.work-row__field .eyebrow { color: var(--color-type-subtle); margin-bottom: var(--space-2); }
+.work-row__value { font-size: var(--type-body-size); line-height: var(--type-body-lh); letter-spacing: var(--type-body-tracking); font-weight: var(--type-body-weight); color: var(--color-type-body); }
+.work-row__text { font-size: var(--type-meta-size); line-height: var(--type-meta-lh); color: var(--color-type-body); }
+.work-row__view { display: none; margin: 0; color: var(--color-type-subtle); transition: color 200ms ease; }
+.work-row__media { grid-column: 1 / -1; border-radius: var(--radius); aspect-ratio: 361 / 334; }
+.work-row__media img { width: 100%; height: 100%; object-fit: cover; }
+.work-row__plus { display: none; }
+.work-row:hover .work-row__value, .work-row:hover .work-row__view { color: var(--color-primary); }
+@media (min-width: 48rem) {
+  .work-list { row-gap: var(--space-7); margin-top: var(--space-7); }
+  .work-row { grid-template-columns: subgrid; column-gap: inherit; row-gap: var(--space-4); }
+  .work-row__year { grid-column: 1 / span 2; grid-row: 1; }
+  .work-row__company { grid-column: 3 / span 3; grid-row: 1; }
+  .work-row__case { grid-column: 6 / span 3; grid-row: 1; }
+  .work-row__skills { grid-column: 9 / span 4; grid-row: 1; }
+  .work-row__media { grid-column: 3 / span 9; grid-row: 2; aspect-ratio: 1153 / 748; }
+}
+@media (min-width: 64rem) {
+  .work-row__year { grid-column: 1; }
+  .work-row__company { grid-column: 2 / span 2; }
+  .work-row__case { grid-column: 4 / span 3; }
+  .work-row__skills { grid-column: 8 / span 3; }
+  .work-row__view { display: block; grid-column: 1; grid-row: 2; }
+  .work-row__plus {
+    display: block; grid-column: 12; grid-row: 2; justify-self: end; position: relative;
+    width: 3.875rem; height: 3.875rem; margin-top: -1.9375rem;
+  }
+  .work-row__plus::before, .work-row__plus::after { content: ""; position: absolute; background: var(--color-type-subtle); }
+  .work-row__plus::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+  .work-row__plus::after { top: 50%; left: 0; right: 0; height: 1px; }
+}
+
+/* More projects — Figma "<section> Next Project": Background Lower band, two cards on cols 1–6 / 7–12 */
+.more-projects { background: var(--color-background-lower); padding-block: var(--space-7); }
+.more-projects .container { row-gap: var(--space-4); }
+.more-projects__title {
+  grid-column: 1 / -1; margin: 0;
+  font-size: var(--type-display-size); line-height: var(--type-display-lh); letter-spacing: var(--type-display-tracking);
+  font-weight: var(--type-display-weight); color: var(--color-on-background);
+}
+.more-projects__title a { text-decoration: none; }
+.project-card { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-2); row-gap: var(--space-3); color: inherit; text-decoration: none; margin-top: var(--space-5); }
+.project-card__media { grid-column: 1 / -1; overflow: hidden; border-radius: var(--radius); aspect-ratio: 361 / 232; }
+.project-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur) var(--ease-out); }
+.project-card:hover .project-card__media img { transform: scale(1.03); }
+.project-card__title {
+  margin: 0; font-size: var(--type-large-body-size); line-height: var(--type-large-body-lh); letter-spacing: var(--type-large-body-tracking);
+  font-weight: var(--type-large-body-weight); color: var(--color-type-title);
+}
+.project-card:hover .project-card__title { color: var(--color-primary); }
+.project-card__meta { margin: 0; font-size: var(--type-meta-size); line-height: var(--type-meta-lh); color: var(--color-type-subtle); }
+@media (min-width: 48rem) {
+  .project-card { grid-column: span 6; grid-template-columns: subgrid; column-gap: inherit; row-gap: var(--space-4); margin-top: 0; }
+  .project-card__media { aspect-ratio: 812 / 401; }
+  .project-card__title { grid-column: 1 / span 2; }
+  .project-card__meta { grid-column: 3 / span 3; }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .project-card__title { grid-column: 1 / span 3; }
+  .project-card__meta { grid-column: 4 / -1; }
+}
 .portrait { border-radius: var(--radius); width: 100%; max-width: 28rem; aspect-ratio: 4 / 5; object-fit: cover; }
 
-/* Home — tablet (768–1023px): give the context copy room, stop the nav running into the toggle */
+/* Home — tablet (768–1023px): give the context copy room */
 @media (min-width: 48rem) and (max-width: 63.99rem) {
-  .grid--inset .prose { grid-column: 1 / -1; }
-  .nav ul { gap: var(--space-4); }
+  .grid--inset .prose,
+  .grid--inset > .grid--aside { grid-column: 1 / -1; }
+  .home-hero > h1 { grid-column: 2 / span 6; }
+  .home-hero > .portrait-blob { grid-column: 8 / -1; }
 }
 
 /* Home — phone (<768px): everything full width */
 @media (max-width: 47.99rem) {
-  .home-hero { height: auto; min-height: calc(85svh - 90px); }
+  .home-hero { min-height: calc(85svh - 90px); margin-block: 0 var(--space-6); }
   .home-hero > h1 { grid-column: 1 / -1; }
-  .display { padding-bottom: var(--space-5); }
+  /* Phone: blob sits low on the right and bleeds off the edge, behind the headline (Figma mobile) */
+  .home-hero { overflow-x: clip; }
+  .home-hero > .portrait-blob { grid-column: 1 / -1; grid-row: 2; justify-self: end; width: 23.75rem; max-width: none; margin: -5rem -14rem 0 0; }
   .grid--inset { grid-template-columns: minmax(0, 1fr); }
   .grid--inset > * { grid-column: 1 / -1; }
   .card { grid-column: 1 / -1; }
