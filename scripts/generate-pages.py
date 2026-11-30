@@ -509,11 +509,10 @@ contact = """    <section class="container home-hero">
             <h2 class="eyebrow">Based in</h2>
             <p>Sunshine Coast, Queensland · Melbourne, Victoria</p>
           </div>
-          <!-- TODO: add your LinkedIn URL
           <div>
             <h2 class="eyebrow">Elsewhere</h2>
-            <p><a href="https://www.linkedin.com/in/YOUR-PROFILE/" rel="noopener">LinkedIn</a></p>
-          </div> -->
+            <p><a href="https://www.linkedin.com/in/davidknewman/" rel="me noopener">LinkedIn</a></p>
+          </div>
         </div>
         <!-- Form posts to Formspree. Replace FORM_ID after creating a form at formspree.io -->
         <form class="form" action="https://formspree.io/f/FORM_ID" method="POST">
