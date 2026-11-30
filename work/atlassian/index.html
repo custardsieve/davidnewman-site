@@ -68,15 +68,14 @@
           fetchpriority="high"></div>
       <div class="container section">
         <div class="grid grid--aside">
-          <nav class="cs-toc" aria-label="On this page">
-            <ol>
-              <li><a href="#problem">Problem</a></li>
-              <li><a href="#solution">Solution</a></li>
-              <li><a href="#outcomes">Outcomes</a></li>
-            </ol>
-          </nav>
-
-          <section class="cs-section" id="problem" aria-labelledby="problem-h">
+          <section class="cs-section cs-section--full" id="problem" aria-labelledby="problem-h">
+            <nav class="cs-switch" aria-label="Sections">
+              <ol>
+                <li><a href="#problem" aria-current="location">Problem</a></li>
+                <li><a href="#solution">Solution</a></li>
+                <li><a href="#outcomes">Outcomes</a></li>
+              </ol>
+            </nav>
             <div class="cs-section__body">
               <h2 id="problem-h" class="title">The challenge</h2>
               <div class="prose">
@@ -103,7 +102,14 @@
             </div>
           </section>
 
-          <section class="cs-section" id="solution" aria-labelledby="solution-h">
+          <section class="cs-section cs-section--full" id="solution" aria-labelledby="solution-h">
+            <nav class="cs-switch" aria-label="Sections">
+              <ol>
+                <li><a href="#problem">Problem</a></li>
+                <li><a href="#solution" aria-current="location">Solution</a></li>
+                <li><a href="#outcomes">Outcomes</a></li>
+              </ol>
+            </nav>
             <div class="cs-section__body">
               <h2 id="solution-h" class="title">The solution</h2>
               <div class="prose">
@@ -139,7 +145,14 @@
             </div>
           </section>
 
-          <section class="cs-section" id="outcomes" aria-labelledby="outcomes-h">
+          <section class="cs-section cs-section--full" id="outcomes" aria-labelledby="outcomes-h">
+            <nav class="cs-switch" aria-label="Sections">
+              <ol>
+                <li><a href="#problem">Problem</a></li>
+                <li><a href="#solution">Solution</a></li>
+                <li><a href="#outcomes" aria-current="location">Outcomes</a></li>
+              </ol>
+            </nav>
             <div class="cs-section__body">
               <h2 id="outcomes-h" class="title">The outcome</h2>
               <div class="prose">
@@ -167,27 +180,21 @@
           </section>
         </div>
       </div>
-      <section class="section section--inverse" aria-labelledby="next-h">
+      <section class="more-projects" aria-labelledby="more-h">
         <div class="container">
-          <h2 id="next-h" class="eyebrow">Next projects</h2>
-          <div class="next-project">
-            <a class="card reveal" href="../../work/officeworks/">
-              <div class="card__media"><img src="../../assets/img/officeworks/cover.jpg"
-                  alt="Officeworks — Banner blindness" loading="lazy" decoding="async"></div>
-              <div class="card__body">
-                <h3 class="card__title">Officeworks</h3>
-                <p class="card__meta">Banner blindness<br>2018 – 2019</p>
-              </div>
-            </a>
-            <a class="card reveal" href="../../work/swinburne/">
-              <div class="card__media"><img src="../../assets/img/swinburne/cover.jpg"
-                  alt="Swinburne University — The Swinburne student experience" loading="lazy" decoding="async"></div>
-              <div class="card__body">
-                <h3 class="card__title">Swinburne University</h3>
-                <p class="card__meta">The Swinburne student experience<br>2019 – 2020</p>
-              </div>
-            </a>
-          </div>
+          <h2 id="more-h" class="more-projects__title"><a href="../../work/">More projects →</a></h2>
+          <a class="project-card reveal" href="../../work/proptrack/">
+            <div class="project-card__media"><img src="../../assets/img/proptrack/cover.jpg"
+                alt="REA Group – PropTrack — PropTrack × ANZ valuations platform" loading="lazy" decoding="async"></div>
+            <h3 class="project-card__title">REA Group</h3>
+            <p class="project-card__meta">PropTrack × ANZ valuations platform. Password protected.</p>
+          </a>
+          <a class="project-card reveal" href="../../work/rio-tinto/">
+            <div class="project-card__media"><img src="../../assets/img/rio-tinto/cover.jpg"
+                alt="Rio Tinto — A new global frontline experience" loading="lazy" decoding="async"></div>
+            <h3 class="project-card__title">Rio Tinto</h3>
+            <p class="project-card__meta">Maintenance app — a new global frontline experience. Password protected.</p>
+          </a>
         </div>
       </section>
     </article>
@@ -196,9 +203,27 @@
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p>Thanks for visiting.</p>
-      <p><a href="mailto:hello@davidnewman.com.au">hello@davidnewman.com.au</a></p>
-      <p>© <span data-year>2026</span> David Newman. All rights reserved.</p>
+      <p class="site-footer__hello">Say hello …</p>
+      <div class="site-footer__group site-footer__contact">
+        <h2 class="site-footer__heading">Contact</h2>
+        <ul class="site-footer__links">
+          <!-- TODO: replace with the real LinkedIn profile URL -->
+          <li><a href="https://www.linkedin.com/in/YOUR-PROFILE/" rel="me noopener">LinkedIn</a></li>
+          <li><a href="mailto:hello@davidnewman.com.au">hello@davidnewman.com.au</a></li>
+          <li><a href="tel:+61435077598">0435 077 598</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__group site-footer__projects">
+        <h2 class="site-footer__heading">Projects</h2>
+        <ul class="site-footer__links">
+            <li><a href="../../work/rio-tinto/">Mobile frontline app</a></li>
+            <li><a href="../../work/atlassian/" aria-current="page">Jira core invites</a></li>
+            <li><a href="../../work/proptrack/">Property valuations platform</a></li>
+            <li><a href="../../work/swinburne/">Swinburne student experience</a></li>
+            <li><a href="../../work/officeworks/">Banner blindness research</a></li>
+        </ul>
+      </div>
+      <p class="site-footer__copy">© <span data-year>2026</span> David Newman. All rights reserved.</p>
     </div>
   </footer>
 </body>
